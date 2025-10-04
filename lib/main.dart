@@ -36,8 +36,7 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          Text('A random awesome idea:'), 
-          Text(appState.current.asLowerCase),
+          NewWidget(appState: appState),
           ElevatedButton(
             onPressed: () {
               print('button pressed!');
@@ -47,5 +46,19 @@ class MyHomePage extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class NewWidget extends StatelessWidget {
+  const NewWidget({
+    super.key,
+    required this.appState,
+  });
+
+  final MyAppState appState;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(appState.current.asLowerCase);
   }
 }
